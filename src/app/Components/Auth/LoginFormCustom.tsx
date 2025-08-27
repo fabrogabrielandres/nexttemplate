@@ -45,7 +45,9 @@ export default function LoginFormCustom() {
 
       if (result.status === "complete") {
         await setActive({ session: result.createdSessionId });
-        router.push("/");
+
+            // Redirect to /api/auth/new-user after successful login
+        router.push("/api/auth/new-user");
       } else {
         setError("Login error");
       }
@@ -73,11 +75,11 @@ export default function LoginFormCustom() {
     }
 
     try {
-      // Start the OAuth flow with Google
+      // Redirect to /api/auth/new-user after authentication with Google
       await signIn.authenticateWithRedirect({
         strategy: "oauth_google",
         redirectUrl: "/sso-callback",
-        redirectUrlComplete: "/",
+        redirectUrlComplete: "/api/auth/new-user", 
       });
     } catch (err) {
       if (isClerkError(err)) {
