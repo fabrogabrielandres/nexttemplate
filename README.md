@@ -8,3 +8,6 @@ Run Primsa migrations ```npx prisma migrate dev````
 Run seed npm run seed
 Run the project npm run dev
 Run in prod
+
+
+test git
